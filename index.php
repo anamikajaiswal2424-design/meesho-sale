@@ -117,7 +117,8 @@ if (php_sapi_name() !== 'cli') { // don't block CLI/cron
  *
  * NOTE: If you change these, also change the error_reporting() code below
  */
-	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
+	$ciEnvironment = getenv('CI_ENV');
+	define('ENVIRONMENT', $ciEnvironment ? $ciEnvironment : (isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development'));
 
 /*
  *---------------------------------------------------------------
